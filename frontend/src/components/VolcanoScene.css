@@ -1,0 +1,219 @@
+.volcano-scene {
+  position: relative;
+  width: min(100%, 300px);
+  height: 270px;
+  margin: 0 auto;
+  isolation: isolate;
+}
+
+.volcano-atmosphere {
+  position: absolute;
+  inset: 12% 2% 5%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(226, 58, 24, 0.26), transparent 68%);
+  filter: blur(16px);
+  opacity: 0.55;
+  transition: opacity 500ms ease, filter 500ms ease;
+}
+
+.volcano-mountain {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  width: 250px;
+  height: 170px;
+  overflow: hidden;
+  transform: translateX(-50%);
+  clip-path: polygon(
+    0 100%,
+    17% 74%,
+    29% 56%,
+    39% 31%,
+    45% 21%,
+    48% 28%,
+    50% 34%,
+    52% 28%,
+    55% 21%,
+    61% 31%,
+    71% 56%,
+    83% 75%,
+    100% 100%
+  );
+  background:
+    linear-gradient(110deg, transparent 38%, rgba(255, 115, 49, 0.18) 49%, transparent 58%),
+    linear-gradient(145deg, #7a3020 0%, #3b1814 37%, #180e0d 78%);
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.55));
+}
+
+.volcano-ridge {
+  position: absolute;
+  inset: 20% 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 125, 62, 0.55), transparent);
+  filter: blur(2px);
+}
+
+.volcano-lava-flow {
+  position: absolute;
+  top: 30%;
+  width: 22px;
+  height: 70%;
+  background: linear-gradient(180deg, #ffdb79, #ff572f 42%, rgba(194, 34, 15, 0.12));
+  filter: blur(2px) drop-shadow(0 0 10px rgba(255, 78, 35, 0.7));
+  opacity: 0.56;
+  transition: opacity 500ms ease, filter 500ms ease;
+}
+
+.volcano-lava-flow-left {
+  left: 39%;
+  clip-path: polygon(42% 0, 100% 0, 69% 100%, 0 100%, 26% 48%);
+}
+
+.volcano-lava-flow-right {
+  right: 37%;
+  width: 14px;
+  clip-path: polygon(0 0, 65% 0, 100% 55%, 76% 100%, 23% 100%);
+}
+
+.volcano-smoke {
+  position: absolute;
+  z-index: 1;
+  top: 8%;
+  left: 50%;
+  width: 96px;
+  height: 92px;
+  transform: translateX(-50%);
+  opacity: 0.48;
+  filter: blur(8px);
+}
+
+.volcano-smoke span {
+  position: absolute;
+  bottom: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(106, 75, 67, 0.65), rgba(48, 34, 31, 0.05) 72%);
+  animation: volcano-smoke-rise 4s ease-in-out infinite;
+}
+
+.volcano-smoke span:nth-child(1) {
+  left: 10px;
+  animation-delay: -1s;
+}
+
+.volcano-smoke span:nth-child(2) {
+  left: 37px;
+  bottom: 14px;
+  animation-delay: -2.4s;
+}
+
+.volcano-smoke span:nth-child(3) {
+  left: 52px;
+  animation-delay: -3.2s;
+}
+
+.volcano-embers {
+  position: absolute;
+  z-index: 2;
+  inset: 3% 15% 30%;
+  background-image:
+    radial-gradient(2px 2px at 28% 80%, #ffb34e 45%, transparent 100%),
+    radial-gradient(2px 2px at 49% 62%, #ff6536 45%, transparent 100%),
+    radial-gradient(1px 1px at 68% 87%, #ffe1a0 45%, transparent 100%),
+    radial-gradient(2px 2px at 75% 55%, #ff7b3d 45%, transparent 100%),
+    radial-gradient(1px 1px at 38% 42%, #ffd18a 45%, transparent 100%);
+  background-size: 112px 112px;
+  opacity: 0.3;
+  transition: opacity 500ms ease;
+}
+
+.volcano-trigger {
+  position: absolute;
+  z-index: 4;
+  top: 34%;
+  left: 50%;
+  width: 34px;
+  height: 16px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255, 190, 110, 0.7);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #fff1b0 0%, #ff6a36 45%, #9d210f 100%);
+  box-shadow: 0 0 16px 5px rgba(255, 77, 35, 0.38);
+  cursor: pointer;
+  transition: box-shadow 300ms ease, filter 300ms ease, transform 300ms ease;
+}
+
+.volcano-trigger:hover {
+  filter: brightness(1.3);
+  transform: translateX(-50%) scale(1.08);
+}
+
+.volcano-trigger:focus-visible {
+  outline: 2px solid #ffd080;
+  outline-offset: 4px;
+}
+
+.volcano-scene.is-erupting .volcano-atmosphere {
+  opacity: 1;
+  filter: blur(22px) brightness(1.25);
+}
+
+.volcano-scene.is-erupting .volcano-lava-flow {
+  opacity: 1;
+  filter: blur(1px) drop-shadow(0 0 14px rgba(255, 78, 35, 0.95));
+}
+
+.volcano-scene.is-erupting .volcano-smoke {
+  opacity: 0.74;
+}
+
+.volcano-scene.is-erupting .volcano-embers {
+  opacity: 0.95;
+  animation: volcano-ember-rise 2.4s linear infinite;
+}
+
+.volcano-scene.is-erupting .volcano-trigger {
+  box-shadow: 0 0 24px 9px rgba(255, 77, 35, 0.62);
+  animation: volcano-crater-pulse 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes volcano-smoke-rise {
+  0% {
+    opacity: 0.18;
+    transform: translateY(12px) scale(0.7);
+  }
+  55% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-38px) scale(1.35);
+  }
+}
+
+@keyframes volcano-ember-rise {
+  from {
+    background-position: 0 0, 18px 0, 0 0, 28px 0, 12px 0;
+  }
+  to {
+    background-position: 0 -112px, 18px -112px, 0 -112px, 28px -112px, 12px -112px;
+  }
+}
+
+@keyframes volcano-crater-pulse {
+  from {
+    filter: brightness(0.9);
+  }
+  to {
+    filter: brightness(1.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .volcano-smoke span,
+  .volcano-scene.is-erupting .volcano-embers,
+  .volcano-scene.is-erupting .volcano-trigger {
+    animation: none;
+  }
+}

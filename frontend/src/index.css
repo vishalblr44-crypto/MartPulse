@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --color-slate-50: #fff7f2;
+  --color-slate-100: #f5e9e3;
+  --color-slate-200: #e6d3ca;
+  --color-slate-300: #cbb0a4;
+  --color-slate-400: #aa8b7e;
+  --color-slate-500: #896b5e;
+  --color-slate-600: #694f45;
+  --color-slate-700: #503a33;
+  --color-slate-800: #382823;
+  --color-slate-900: #241815;
+  --color-slate-950: #130c0a;
+  --color-amber-50: #fff2e9;
+  --color-amber-100: #ffe0cf;
+  --color-amber-200: #ffc4a5;
+  --color-amber-300: #ffa078;
+  --color-amber-400: #ff7950;
+  --color-amber-500: #f45124;
+  --color-amber-600: #dc3512;
+  --color-amber-700: #b8260a;
+  --color-amber-800: #8c1d0a;
+  --color-amber-900: #57140b;
+  --color-amber-950: #2d0b08;
+}
+
+body {
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+  background-color: #090605;
+  color: #e6edf3;
+  overflow-x: hidden;
+  transition: background-color 500ms ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: "DM Sans", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Space Grotesk", sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.font-mono {
+  font-family: "Space Grotesk", sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.035em;
+}
+
+body.volcano-active {
+  background-color: #100704;
+}
+
+body.volcano-dormant {
+  background-color: #080606;
+}
+
+body.volcano-active .astra-horizon {
+  filter: blur(36px) brightness(1.2) saturate(1.2);
+}
+
+body.volcano-dormant .astra-horizon {
+  filter: blur(48px) brightness(0.55) saturate(0.7);
+}
+
+body.volcano-active .astra-particles {
+  filter: brightness(1.35);
+}
+
+body.volcano-dormant .astra-particles {
+  filter: brightness(0.55);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #140b08;
+}
+::-webkit-scrollbar-thumb {
+  background: #252b36;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #384252;
+}
+

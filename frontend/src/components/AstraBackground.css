@@ -1,0 +1,145 @@
+.astra-stars {
+  position: absolute;
+  inset: -100% 0 0;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(1px 1px at 80px 110px, rgba(255, 126, 78, 0.8) 50%, transparent 100%),
+    radial-gradient(2px 2px at 145px 65px, rgba(255, 183, 91, 0.75) 50%, transparent 100%),
+    radial-gradient(1px 1px at 175px 165px, rgba(255, 255, 255, 0.65) 50%, transparent 100%);
+  background-size: 220px 220px;
+  animation: astra-star-drift 60s linear infinite;
+}
+
+.astra-pulse {
+  animation: astra-breathe 6s ease-in-out infinite alternate;
+}
+
+.astra-particles {
+  position: absolute;
+  inset: 20% 0 -25%;
+  background-image:
+    radial-gradient(2px 2px at 20% 80%, rgba(255, 112, 50, 0.65) 50%, transparent 100%),
+    radial-gradient(1px 1px at 50% 90%, rgba(255, 190, 110, 0.8) 50%, transparent 100%),
+    radial-gradient(2px 2px at 75% 70%, rgba(244, 81, 36, 0.55) 50%, transparent 100%),
+    radial-gradient(1px 1px at 90% 95%, rgba(255, 255, 255, 0.65) 50%, transparent 100%);
+  background-size: 180px 180px;
+  animation: astra-particles-rise 18s linear infinite;
+}
+
+.astra-orbit {
+  position: absolute;
+  width: min(78vw, 780px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 112, 61, 0.22);
+  border-radius: 50%;
+  box-shadow:
+    0 0 32px rgba(244, 81, 36, 0.1),
+    inset 0 0 32px rgba(255, 137, 67, 0.08);
+}
+
+.astra-orbit:nth-child(2) {
+  width: min(60vw, 600px);
+  border-color: rgba(255, 190, 110, 0.28);
+  transform: rotateY(62deg);
+}
+
+.astra-orbit:nth-child(3) {
+  width: min(42vw, 420px);
+  border-color: rgba(255, 126, 78, 0.3);
+  transform: rotateY(-62deg);
+}
+
+.astra-grid {
+  position: absolute;
+  width: min(110vw, 1000px);
+  height: min(55vw, 500px);
+  border: 1px solid rgba(255, 126, 78, 0.14);
+  background-image:
+    linear-gradient(rgba(255, 126, 78, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 126, 78, 0.1) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse, black 15%, transparent 72%);
+}
+
+.astra-streak {
+  position: absolute;
+  inset: -120% auto auto 50%;
+  width: 2px;
+  height: 230%;
+  background: linear-gradient(180deg, transparent, rgba(255, 106, 49, 0.85), transparent);
+  filter: drop-shadow(0 0 8px rgba(255, 82, 35, 0.85));
+}
+
+.astra-streak:nth-child(2) {
+  width: 1px;
+  margin-left: -20vw;
+  background: linear-gradient(180deg, transparent, rgba(244, 81, 36, 0.8), transparent);
+  filter: drop-shadow(0 0 8px rgba(244, 81, 36, 0.85));
+}
+
+.astra-streak:nth-child(3) {
+  width: 1px;
+  margin-left: 20vw;
+  background: linear-gradient(180deg, transparent, rgba(255, 190, 110, 0.85), transparent);
+  filter: drop-shadow(0 0 8px rgba(255, 190, 110, 0.85));
+}
+
+.astra-streak:nth-child(4) {
+  width: 1px;
+  margin-left: -35vw;
+  background: linear-gradient(180deg, transparent, rgba(255, 180, 90, 0.65), transparent);
+}
+
+.astra-streak:nth-child(5) {
+  width: 1px;
+  margin-left: 35vw;
+  background: linear-gradient(180deg, transparent, rgba(211, 45, 28, 0.65), transparent);
+}
+
+.astra-horizon {
+  position: absolute;
+  right: -25%;
+  bottom: -34%;
+  left: -25%;
+  height: 70%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 190, 110, 0.24), transparent 42%),
+    radial-gradient(ellipse at 50% 55%, rgba(203, 47, 21, 0.34), transparent 66%);
+  filter: blur(40px);
+}
+
+@keyframes astra-star-drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(220px);
+  }
+}
+
+@keyframes astra-breathe {
+  from {
+    filter: blur(0) brightness(0.85);
+  }
+  to {
+    filter: blur(2px) brightness(1.35);
+  }
+}
+
+@keyframes astra-particles-rise {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-180px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astra-stars,
+  .astra-pulse,
+  .astra-particles {
+    animation: none;
+  }
+}

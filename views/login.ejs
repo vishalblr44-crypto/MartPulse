@@ -1,0 +1,18 @@
+<%- include("partials/head", { title: "Log in | MartPulse" }) %>
+<section class="auth-layout">
+  <div class="brand-panel">
+    <a class="wordmark" href="/shop"><span class="brand-dot"></span> <span class="accent">MartPulse</span></a>
+    <div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> Good to have you back</p><h1>Your mart.<br>Your <span>light.</span></h1><p class="hero-description">Pick up right where you left off. Your everyday favourites are waiting.</p></div>
+    <div class="lamp-stage" aria-label="Decorative lamp with pull switch"><div class="light-cone"></div><div class="lamp-shade"><div class="shade-inner"></div></div><div class="lamp-neck"></div><div class="lamp-joint"></div><div class="lamp-stem"></div><button class="lamp-pull" type="button" aria-label="Pull switch to toggle lamp" title="Pull to switch the lamp on or off"></button><div class="lamp-base"></div><div class="lamp-glow"></div></div>
+    <div class="panel-footer"><span>EVERYDAY SHOPPING, MADE SIMPLE</span><span class="footer-dot"></span><span>02 — LOG IN</span></div>
+  </div>
+  <section class="form-panel"><div class="mobile-brand"><span class="brand-dot"></span> <span class="accent">MartPulse</span></div>
+    <div class="form-topline"><span>YOUR MART IS READY</span><button class="theme-toggle" type="button" aria-label="Toggle lamp" aria-pressed="false"><span class="toggle-icon">☼</span><span class="toggle-track"><span class="toggle-knob"></span></span></button></div>
+    <div class="form-heading"><div class="step-label"><span class="step-number">02</span><span>WELCOME BACK</span></div><h2>Log <span>in.</span></h2><p>Sign in to shop your everyday essentials.</p></div>
+    <% if (error) { %><div class="alert" role="alert"><span>!</span><%= error %></div><% } %>
+    <form class="auth-form login-form" action="/login" method="POST"><label for="email">Email address</label><div class="input-wrap"><span class="field-icon">✉</span><input id="email" name="email" type="email" placeholder="you@example.com" value="<%= email %>" autocomplete="email" required></div>
+      <label for="password">Password</label><div class="input-wrap"><span class="field-icon">⌑</span><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button class="show-password" type="button" data-toggle-password="password">Show</button></div>
+      <button class="primary-button" type="submit"><span>Log in to your account</span><span class="button-arrow">↗</span></button></form>
+    <p class="switch-auth">New to MartPulse? <a href="/signup">Create an account <span>→</span></a></p><div class="secure-note"><span class="secure-icon">◇</span> Your account and shopping cart, all in one place.</div>
+  </section>
+</section><%- include("partials/foot") %>
